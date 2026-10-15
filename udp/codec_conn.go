@@ -109,9 +109,10 @@ func (c *CodecConn) ReadValue[T any]() (T, error) {
 			Wrapf(wrapClientError("read", c.addr, err), "read udp payload")
 	}
 	if err := c.codec.Unmarshal(buf[:n], &value); err != nil {
-		return value, oops.In("clientx/udp").
+		decodeErr := oops.In("clientx/udp").
 			With("op", "decode", "addr", c.addr, "protocol", clientx.ProtocolUDP, "stage", "unmarshal", "target_type", fmt.Sprintf("%T", &value), "payload_size", n).
 			Wrapf(wrapCodecError("decode", c.addr, err), "decode udp value")
+		return value, decodeErr
 	}
 	return value, nil
 }
@@ -183,9 +184,10 @@ func (c *CodecPacketConn) ReadValueFrom[T any]() (T, net.Addr, error) {
 			Wrapf(wrapClientError("read_from", c.addr, err), "read udp packet")
 	}
 	if err := c.codec.Unmarshal(buf[:n], &value); err != nil {
-		return value, nil, oops.In("clientx/udp").
+		decodeErr := oops.In("clientx/udp").
 			With("op", "decode", "addr", c.addr, "protocol", clientx.ProtocolUDP, "stage", "unmarshal", "target_type", fmt.Sprintf("%T", &value), "payload_size", n).
 			Wrapf(wrapCodecError("decode", c.addr, err), "decode udp packet")
+		return value, nil, decodeErr
 	}
 	return value, addr, nil
 }

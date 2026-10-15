@@ -158,8 +158,8 @@ func TestDialCodecRoundTrip(t *testing.T) {
 	}
 	defer closeCodecConn(t, codecConn)
 
-	if err := codecConn.WriteValue(payload{Message: "ping"}); err != nil {
-		t.Fatalf("write value failed: %v", err)
+	if writeErr := codecConn.WriteValue(payload{Message: "ping"}); writeErr != nil {
+		t.Fatalf("write value failed: %v", writeErr)
 	}
 
 	resp, err := codecConn.ReadValue[payload]()

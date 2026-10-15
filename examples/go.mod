@@ -1,3 +1,3 @@
 module github.com/arcgolabs/clientx/examples
 
-go 1.27.0
+go 1.27.2

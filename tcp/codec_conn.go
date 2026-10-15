@@ -119,9 +119,10 @@ func (c *CodecConn) ReadValue[T any]() (T, error) {
 			Wrapf(wrapClientError("read_frame", c.addr, err), "read tcp frame")
 	}
 	if err := c.codec.Unmarshal(frame, &value); err != nil {
-		return value, oops.In("clientx/tcp").
+		decodeErr := oops.In("clientx/tcp").
 			With("op", "decode", "addr", c.addr, "protocol", clientx.ProtocolTCP, "stage", "unmarshal", "target_type", fmt.Sprintf("%T", &value), "payload_size", len(frame)).
 			Wrapf(wrapCodecError("decode", c.addr, err), "decode tcp value")
+		return value, decodeErr
 	}
 	return value, nil
 }
